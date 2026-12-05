@@ -589,7 +589,6 @@
       } else if (cmd === "ps" || cmd === "ps aux") {
         print("  PID  COMMAND");
         print("  101  checkhacks --watch");
-        print("  202  typemc-server");
         print("  303  snake.exe");
         print("  404  claude-code --refuse");
       } else if (cmd === "history") {

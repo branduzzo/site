@@ -32,7 +32,7 @@ A few things I cared about:
 | Page | What you will find |
 |------|-------------------|
 | [`index.html`](https://branduzzo.it/) | Hero, the three active projects, about me, the notepad and staff experience |
-| [`projects.html`](https://branduzzo.it/projects.html) | CheckHacks, TypeMC and MightSMP |
+| [`projects.html`](https://branduzzo.it/projects.html) | CheckHacks, MightSMP, Taxphobia and NextEvent |
 | [`info.html`](https://branduzzo.it/info.html) | Credits and the small things that went into the site |
 | [`privacy.html`](https://branduzzo.it/privacy.html) | The three cookies, in plain language |
 | `404.html` | The panda page, served with a real 404 status |
@@ -84,6 +84,19 @@ PORT=4173 node server.js
 ```
 
 The server is about eighty lines. It serves static files, sends a real 404 page for anything missing and adds a handful of security headers. HTML is sent with `no-store`; CSS and JavaScript are cached for a year, which is why the links carry a `?v=` number.
+
+## Deploying
+
+The site runs on a small VPS behind nginx and Cloudflare. A deploy is a copy and a restart:
+
+```bash
+scp -r ./* user@server:/var/www/branduzzo.it/
+ssh user@server "chown -R www-data:www-data /var/www/branduzzo.it && systemctl restart branduzzo.service"
+```
+
+When you change CSS or JavaScript, bump the `?v=` in the HTML. Cloudflare and the browser will happily keep the old file otherwise. Images are cached for 30 days, HTML is not cached at all.
+
+To put the site in maintenance mode, create a `.maintenance` file in the docroot. nginx will answer every request with a 503 and the maintenance page until you remove it.
 
 ## Easter eggs
 
