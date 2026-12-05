@@ -5,7 +5,8 @@
   --soft: #a1a1a6;
   --line: rgba(255, 255, 255, 0.1);
   --line-strong: rgba(255, 255, 255, 0.18);
-  --accent: #38bdf8;
+  --accent: #e8443f;
+  --noel-soft: rgba(232, 68, 63, 0.14);
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --ease: cubic-bezier(0.19, 1, 0.22, 1);
   --pad: clamp(1.25rem, 5vw, 3rem);
@@ -73,7 +74,7 @@ figure {
 }
 
 ::selection {
-  background: var(--ink);
+  background: #f5f5f7;
   color: #000;
 }
 
@@ -116,7 +117,7 @@ figure {
   font-size: 14px;
   font-weight: 600;
   letter-spacing: -0.01em;
-  color: #fff;
+  color: var(--ink);
   white-space: nowrap;
 }
 
@@ -165,13 +166,13 @@ figure {
 }
 
 .island__links a:hover {
-  color: #fff;
+  color: var(--ink);
   background: rgba(255, 255, 255, 0.09);
 }
 
 .island__links a.is-active {
   color: #fff;
-  background: rgba(255, 255, 255, 0.13);
+  background: rgba(232, 68, 63, 0.24);
 }
 
 .island__lang {
@@ -191,7 +192,7 @@ figure {
 }
 
 .island__lang:hover {
-  color: #fff;
+  color: var(--ink);
   background: rgba(255, 255, 255, 0.09);
 }
 
@@ -287,11 +288,11 @@ figure {
 
 .lang__opt:hover {
   background: rgba(255, 255, 255, 0.08);
-  color: #fff;
+  color: var(--ink);
 }
 
 .lang__opt.active {
-  color: #fff;
+  color: var(--ink);
   background: rgba(255, 255, 255, 0.12);
 }
 
@@ -392,8 +393,8 @@ figure {
 }
 
 .pill--solid {
-  background: var(--ink);
-  border-color: var(--ink);
+  background: #f5f5f7;
+  border-color: #f5f5f7;
   color: #000;
 }
 
@@ -448,7 +449,7 @@ figure {
 }
 
 .textlink:hover {
-  color: var(--ink);
+  color: var(--accent);
 }
 
 .projects {
@@ -462,6 +463,8 @@ figure {
   justify-content: space-between;
   gap: clamp(1.5rem, 5vw, 4rem);
   padding: 1.85rem 0;
+  /* every project row is as tall as the tallest one (CheckHacks) */
+  min-height: 11.4rem;
   border-bottom: 1px solid var(--line);
   transition: padding 0.45s var(--ease);
 }
@@ -480,7 +483,7 @@ figure {
 }
 
 .row:hover .row__name {
-  color: #fff;
+  color: var(--ink);
 }
 
 .row__desc {
@@ -726,7 +729,7 @@ figure {
 
 .notepad__opt:hover {
   background: rgba(255, 255, 255, 0.1);
-  color: #fff;
+  color: var(--ink);
 }
 
 .notepad__opt span {
@@ -739,7 +742,7 @@ figure {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--ink);
+  background: #f5f5f7;
 }
 
 .notepad__source {
@@ -789,7 +792,7 @@ figure {
   resize: none;
   overflow: auto;
   outline: none;
-  caret-color: #fff;
+  caret-color: var(--ink);
 }
 
 .notepad.is-wrap .notepad__input {
@@ -1156,7 +1159,7 @@ a.staff__row:hover .staff__logo {
   z-index: 75;
   padding: 10px 16px;
   border-radius: 999px;
-  background: var(--ink);
+  background: #f5f5f7;
   color: #000;
   font-size: 13px;
   opacity: 0;
@@ -1257,6 +1260,7 @@ html.is-ready .hero__cta {
   .row {
     flex-direction: column;
     gap: 1rem;
+    min-height: 0;
   }
 
   .row__side {
@@ -2327,3 +2331,42 @@ html.is-retro .hero__title {
     padding: 0 10px;
   }
 }
+
+/* ---------- holiday accents (red on black, white snow) ---------- */
+.section__head h2::before {
+  content: "";
+  display: inline-block;
+  width: 0.42em;
+  height: 0.42em;
+  margin-right: 0.5em;
+  border-radius: 50%;
+  background: var(--accent);
+  vertical-align: 0.16em;
+}
+
+/* buttons pick up the holiday red without losing the white pill look */
+.pill {
+  border-color: rgba(232, 68, 63, 0.42);
+  background: rgba(232, 68, 63, 0.08);
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s var(--ease), color 0.25s ease;
+}
+
+.pill:hover {
+  border-color: var(--accent);
+  background: rgba(232, 68, 63, 0.2);
+  color: #fff;
+}
+
+.pill--solid {
+  background: #f5f5f7;
+  border-color: #f5f5f7;
+  color: #000;
+}
+
+.pill--solid:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
